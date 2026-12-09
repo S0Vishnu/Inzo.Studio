@@ -1,0 +1,674 @@
+import { useEffect, useId, useState } from "react";
+
+const nav = [
+  { href: "#services", label: "SERVICES" },
+  { href: "#work", label: "WORK" },
+  { href: "#pricing", label: "PRICING" },
+  { href: "#contact", label: "CONTACT" },
+];
+
+const services = [
+  {
+    n: "01",
+    title: "Shopify Store Development",
+    body: "End-to-end storefront development, from structure and strategy to launch",
+  },
+  {
+    n: "02",
+    title: "Custom Theme Development",
+    body: "Custom Shopify themes designed and developed to match your brand, and unique business needs",
+  },
+  {
+    n: "03",
+    title: "Support & Maintenance",
+    body: "Ongoing support and maintenance to keep your store running smoothly",
+  },
+  {
+    n: "04",
+    title: "Integrations",
+    body: "Seamless integrations to connect your store with essential tools and services",
+  },
+  {
+    n: "05",
+    title: "Asset Design & Creation",
+    body: "Branded visuals and custom creatives that make your Shopify store look professional and consistent.",
+  },
+];
+
+const projects = [
+  {
+    id: "phytonutics",
+    name: "Phytonutics",
+    category: "HEALTH CARE & WELLNESS",
+    summary:
+      "We built Phytonutics’ first Shopify store, creating a digital storefront for their health supplements and giving the brand a strong starting point to showcase its products, reach customers and grow its online business.",
+    tags: ["Store Development", "Asset Design & Creation", "Support & Maintenance"],
+    challenge: {
+      title: "The challenge",
+      intro:
+        "Phytonutics is a health supplement manufacturer taking its first step into online business. With a range of health and nutrition products to offer, the brand needed a digital storefront that could introduce its products to customers and establish its online presence.",
+      points: [
+        "Build the brand’s first e-commerce store from the ground up",
+        "Present health supplements with clear product information and details",
+        "Organise the product range for easy browsing and discovery",
+        "Create a smooth shopping experience from product selection to checkout",
+        "Establish a professional online presence that supports future business growth",
+      ],
+    },
+  },
+  {
+    id: "ibr",
+    name: "IBR Pefume",
+    category: "PERSONAL CARE / COSMETICS",
+    summary:
+      "A Shopify storefront for IBR Perfume, built to present the range with a clear path from discovery to checkout.",
+    tags: ["Store Development", "Custom Theme Development"],
+  },
+  {
+    id: "comforer",
+    name: "The Comforer Leggings",
+    category: "FASHION & APPAREL",
+    summary:
+      "A Shopify storefront for The Comforer Leggings, shaped around the collection and ready to sell.",
+    tags: ["Store Development", "Asset Design & Creation"],
+  },
+];
+
+const steps = [
+  {
+    title: "01. Discover",
+    body: "We dive into your brand goals and requirements.",
+  },
+  {
+    title: "02. Plan",
+    body: "We select the best template and map out custom features.",
+  },
+  {
+    title: "03. Design & Launch",
+    body: "We customize, develop, and go live in days.",
+  },
+];
+
+const starterPoints = [
+  "Shopify Store Setup & Configuration",
+  "Home Page + 1 Collection Page Template",
+  "1 Product Page Template",
+  "Basic Pages (About / Contact / Policy)",
+  "Launch Support",
+];
+
+const scalePoints = [
+  { text: "Everything in ", strong: "STARTER" },
+  { text: "Custom Shopify theme development" },
+  { text: "2 - 3 Collection Template" },
+  { text: "App Integrations" },
+  { text: "30 days - Post Launch Support" },
+];
+
+const maintainLeft = [
+  "Theme updates & improvements",
+  "Product Listing",
+  "Minor design & content updates",
+];
+
+const maintainRight = [
+  "Technical support",
+  "Ongoing store improvements",
+  "App & integration support",
+];
+
+const stories = [
+  {
+    quote:
+      "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.”",
+    by: "— Founder, IBR Perfume",
+  },
+  {
+    quote:
+      "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.”",
+    by: "— Founder, Phytonutics",
+  },
+];
+
+const lookingFor = [
+  "Shopify Store Development",
+  "Custom Theme Development",
+  "Support & Maintenance",
+  "Integrations",
+  "Asset Design & Creation",
+  "Not sure yet",
+];
+
+const gridStops = ["3%", "20%", "36%", "53%", "69%", "85%", "100%"];
+
+function Arrow() {
+  return <img src="/assets/arrow.svg" alt="" width="10.8" height="10.8" />;
+}
+
+function Stars() {
+  return (
+    <div className="stars" aria-label="5 stars">
+      {Array.from({ length: 5 }, (_, i) => (
+        <img key={i} src="/assets/star.svg" alt="" width="15" height="14.25" />
+      ))}
+    </div>
+  );
+}
+
+function CheckList({ items }) {
+  return (
+    <ul className="checks">
+      {items.map((item) => {
+        const label = typeof item === "string" ? item : null;
+        return (
+          <li key={label || item.text + (item.strong || "")}>
+            <img src="/assets/check.svg" alt="" width="24" height="24" />
+            {label ? (
+              <span>{label}</span>
+            ) : (
+              <span>
+                {item.text}
+                {item.strong ? <strong>{item.strong}</strong> : null}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Header({ menuOpen, onToggle, onNavigate }) {
+  return (
+    <header className="site-header">
+      <nav className={`nav${menuOpen ? " is-open" : ""}`} aria-label="Primary">
+        <a className="nav-mark" href="#top" onClick={onNavigate}>
+          <img src="/assets/logo.png" alt="" width="36" height="36" />
+          <span>INZO.</span>
+        </a>
+        <div className="nav-links" id="site-menu">
+          {nav.map((item) => (
+            <a key={item.href} href={item.href} onClick={onNavigate}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={onToggle}
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+      </nav>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="card hero" aria-labelledby="hero-title">
+      <div className="hero-brand">
+        <img className="logo" src="/assets/logo.png" alt="INZO. Studio" width="120" height="120" />
+        <div>
+          <p className="wordmark">
+            <span className="wordmark-name">INZO.</span>
+            <span className="wordmark-studio">Studio</span>
+          </p>
+          <p className="tagline">Shopify design & development studio</p>
+        </div>
+      </div>
+      <div className="hero-copy">
+        <h1 id="hero-title">
+          <span>Shopify stores</span>
+          <span className="accent">built for Growth</span>
+        </h1>
+        <p>
+          We design, develop, and optimize Shopify stores that help ambitious brands launch
+          faster and grow with confidence.
+        </p>
+      </div>
+      <div className="hero-actions">
+        <a className="btn btn-primary" href="#contact">
+          Start a Project <Arrow />
+        </a>
+        <a className="btn btn-ghost" href="#work">
+          View Our Work
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Brands() {
+  return (
+    <section className="card brands" aria-label="Brands we've worked with">
+      <p className="eyebrow">BRANDS WE’VE BRAND FOR</p>
+      <div className="brand-row">
+        <img
+          className="brand brand-comforer"
+          src="/assets/brand-comforer.png"
+          alt="The Comforer"
+          width="145"
+          height="37"
+        />
+        <img className="brand brand-ibr" src="/assets/brand-ibr.png" alt="IBR Perfume" width="200" height="35" />
+        <img
+          className="brand brand-phyto"
+          src="/assets/brand-phytonutics.png"
+          alt="Phytonutics"
+          width="146"
+          height="35"
+        />
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section className="card" id="services" aria-labelledby="services-title">
+      <header className="section-head">
+        <h2 id="services-title">What we do</h2>
+        <p>We are Shopify specialists. We do</p>
+      </header>
+      <div className="service-list">
+        {services.map((item) => (
+          <article className="service" key={item.n}>
+            <span className="service-n">{item.n}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Works({ onOpen }) {
+  return (
+    <section className="card" id="work" aria-labelledby="work-title">
+      <header className="section-head">
+        <h2 id="work-title">Recent Works</h2>
+        <p>
+          A few storefronts we've designed, built, and shipped on Shopify — from first launch
+          to full replatforms.
+        </p>
+      </header>
+      <div className="work-grid">
+        {projects.map((project) => (
+          <button
+            type="button"
+            className="work-card"
+            key={project.id}
+            onClick={() => onOpen(project)}
+          >
+            <span className="work-media">
+              <img src="/assets/work-placeholder.svg" alt="" width="64" height="64" />
+            </span>
+            <span className="work-meta">
+              <span className="work-name">{project.name}</span>
+              <span className="work-cat">{project.category}</span>
+            </span>
+          </button>
+        ))}
+        <a className="work-card work-build" href="#contact">
+          <span className="work-build-copy">
+            It’s time to build
+            <br />
+            your store
+          </span>
+          <img src="/assets/build-arrow.svg" alt="" width="64" height="64" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Process() {
+  return (
+    <section className="card process" aria-labelledby="process-title">
+      <header className="section-head">
+        <h2 id="process-title">How we work?</h2>
+        <p>Three steps, start to launch.</p>
+      </header>
+      <div className="steps">
+        <div className="grid-lines" aria-hidden="true">
+          {gridStops.map((left) => (
+            <img key={left} src="/assets/grid-line.svg" alt="" style={{ left }} width="1" height="365" />
+          ))}
+        </div>
+        {steps.map((step, index) => (
+          <article className={`step step-${index + 1}`} key={step.title}>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Pricing() {
+  return (
+    <section className="card" id="pricing" aria-labelledby="pricing-title">
+      <header className="section-head">
+        <h2 id="pricing-title">Pricing</h2>
+        <p>See What Your Website Could Cost</p>
+      </header>
+      <div className="plans">
+        <article className="plan plan-starter">
+          <div className="plan-name">
+            <h3>STARTER</h3>
+            <p>Template Setup & Customization</p>
+          </div>
+          <div className="plan-price">
+            <p className="price">
+              <span className="currency">$</span>
+              <span className="amount">1200</span>
+              <span className="from">from</span>
+            </p>
+            <p className="plan-note">Ideal for quick, professional e-commerce launches</p>
+          </div>
+          <CheckList items={starterPoints} />
+          <a className="btn btn-line" href="#contact">
+            Get Started
+          </a>
+        </article>
+        <div className="plan-wrap">
+          <div className="popular">POPULAR</div>
+          <article className="plan plan-scale">
+            <div className="plan-name">
+              <h3>SCALE</h3>
+              <p>Custom Development</p>
+            </div>
+            <div className="plan-price">
+              <p className="price">
+                <span className="currency">$</span>
+                <span className="amount">2500</span>
+                <span className="from">from</span>
+              </p>
+              <p className="plan-note">
+                For businesses that need more than a standard Shopify setup
+              </p>
+            </div>
+            <CheckList items={scalePoints} />
+            <a className="btn btn-line" href="#contact">
+              Get Started
+            </a>
+          </article>
+        </div>
+      </div>
+      <article className="plan plan-maintain">
+        <h3>Shopify Yearly Maintenance</h3>
+        <p className="price price-year">
+          <span className="amount amount-sm">$800</span>
+          <span className="from">/ Yearly</span>
+        </p>
+        <p className="plan-note">
+          For businesses that need their Shopify store maintained and technical issues handled
+        </p>
+        <div className="maintain-cols">
+          <CheckList items={maintainLeft} />
+          <CheckList items={maintainRight} />
+        </div>
+        <a className="btn btn-line" href="#contact">
+          Get Started
+        </a>
+      </article>
+    </section>
+  );
+}
+
+function Stories() {
+  return (
+    <section className="card" aria-labelledby="stories-title">
+      <header className="section-head">
+        <h2 id="stories-title">Client Stories</h2>
+        <p>Verified Shopify Owners</p>
+      </header>
+      <div className="story-list">
+        {stories.map((story, index) => (
+          <article className="story" key={story.by}>
+            <div className="story-mark">
+              <img src="/assets/story-mark.png" alt="" width="28" height="28" />
+            </div>
+            <div>
+              <Stars />
+              <blockquote>
+                <p>{story.quote}</p>
+              </blockquote>
+              <p className="story-by">{story.by}</p>
+            </div>
+            {index === 0 ? <span className="story-rule" /> : null}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [sent, setSent] = useState(false);
+  function onSubmit(event) {
+    event.preventDefault();
+    setSent(true);
+  }
+
+  return (
+    <section className="card" id="contact" aria-labelledby="contact-title">
+      <header className="contact-head">
+        <div className="icon-tile">
+          <img src="/assets/phone.svg" alt="" width="28" height="28" />
+        </div>
+        <div className="section-head">
+          <h2 id="contact-title">Let’s Talk</h2>
+          <p>Drop us a line and we'll get back to you within 24 hours.</p>
+        </div>
+      </header>
+      <form className="form" onSubmit={onSubmit}>
+        <div className="form-row">
+          <label>
+            Name
+            <input name="name" type="text" autoComplete="name" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autoComplete="email" required />
+          </label>
+        </div>
+        <div className="form-row">
+          <label>
+            What are you looking for?
+            <select name="interest" defaultValue="" required>
+              <option value="" disabled>
+                Select a service
+              </option>
+              {lookingFor.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Website URL
+            <input name="url" type="url" inputMode="url" placeholder="https://" />
+          </label>
+        </div>
+        <label>
+          Project Description
+          <textarea name="description" rows={4} />
+        </label>
+        <button className="btn btn-primary" type="submit">
+          {sent ? "Message sent" : "Send Message"}
+        </button>
+        {sent ? (
+          <p className="form-note" role="status">
+            Thanks — we’ll reply within 24 hours.
+          </p>
+        ) : null}
+      </form>
+    </section>
+  );
+}
+
+function Closing() {
+  return (
+    <section className="cta-band" aria-labelledby="cta-title">
+      <div className="card cta">
+        <h2 id="cta-title">Let's Build Your Shopify Store</h2>
+        <p>
+          Tell us what you're building, what isn't working, or where you want to go next. We'll
+          help you figure out the right Shopify solution
+        </p>
+        <a className="btn btn-primary" href="#contact">
+          Start a Conversation <Arrow />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <>
+      <footer className="card site-footer">
+        <p className="footer-name">Inzo.Studio</p>
+        <p className="footer-copy">
+          © 2026 <span>inzo</span>.studio
+        </p>
+      </footer>
+      <nav className="policy" aria-label="Policies">
+        <a
+          href="#top"
+          onClick={(event) => {
+            event.preventDefault();
+          }}
+        >
+          Terms of Use
+        </a>
+        <a
+          href="#top"
+          onClick={(event) => {
+            event.preventDefault();
+          }}
+        >
+          Sitemap
+        </a>
+        <a
+          href="#top"
+          onClick={(event) => {
+            event.preventDefault();
+          }}
+        >
+          Privacy Policy
+        </a>
+      </nav>
+    </>
+  );
+}
+
+function CaseStudy({ project, onClose }) {
+  const titleId = useId();
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="modal" onClick={onClose}>
+      <div
+        className="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <button type="button" className="close-btn" onClick={onClose} aria-label="Close">
+          <img src="/assets/close.svg" alt="" width="64" height="64" />
+        </button>
+        <div className="case-hero">
+          <img src="/assets/popup-placeholder.svg" alt="" width="150" height="150" />
+        </div>
+        <div className="case-body">
+          <p className="case-kicker">{project.category}</p>
+          <h2 id={titleId}>{project.name}</h2>
+          {project.summary ? <p className="case-summary">{project.summary}</p> : null}
+          <img className="divider" src="/assets/divider.svg" alt="" width="759" height="1" />
+          <div className="case-extra">
+            <div className="tags">
+              {project.tags.map((tag) => (
+                <span className="tag" key={tag}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+            {project.challenge ? (
+              <button type="button" className="btn btn-primary">
+                Visit Live Store <Arrow />
+              </button>
+            ) : (
+              <a className="btn btn-primary" href="#contact" onClick={onClose}>
+                Start a Project <Arrow />
+              </a>
+            )}
+          </div>
+        </div>
+        {project.challenge ? (
+          <div className="case-study">
+            <h3>{project.challenge.title}</h3>
+            <div className="case-copy">
+              <p>{project.challenge.intro}</p>
+              <ul>
+                {project.challenge.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [project, setProject] = useState(null);
+
+  return (
+    <div className="page" id="top">
+      <div className="shell">
+        <Header
+          menuOpen={menuOpen}
+          onToggle={() => setMenuOpen((open) => !open)}
+          onNavigate={() => setMenuOpen(false)}
+        />
+        <Hero />
+        <Brands />
+        <Services />
+        <Works onOpen={setProject} />
+        <Process />
+        <Pricing />
+        <Stories />
+        <Contact />
+        <Closing />
+        <Footer />
+      </div>
+      {project ? <CaseStudy project={project} onClose={() => setProject(null)} /> : null}
+    </div>
+  );
+}

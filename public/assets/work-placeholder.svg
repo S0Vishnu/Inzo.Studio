@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Overlay">
+<rect width="64" height="64" rx="32" fill="#3B82F6" fill-opacity="0.1"/>
+<path id="Vector" d="M20 38L26.879 31.121C28.0505 29.9499 29.9495 29.9499 31.121 31.121L38 38M35 35L37.379 32.621C38.5505 31.4499 40.4495 31.4499 41.621 32.621L44 35M35 26H35.015M23 44H41C42.6557 44 44 42.6557 44 41V23C44 21.3443 42.6557 20 41 20H23C21.3443 20 20 21.3443 20 23V41C20 42.6557 21.3443 44 23 44L20 38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#60A5FA" stroke-opacity="0.6"/>
+</g>
+</svg>

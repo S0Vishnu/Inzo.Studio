@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="close-btn">
+<rect width="64" height="64" rx="32" fill="black" fill-opacity="0.3"/>
+<path id="Icon" d="M39.5 24.5L24.5 39.5M39.5 39.5L24.5 24.5" stroke-width="3" stroke-linecap="round" stroke="#AFAFAF"/>
+</g>
+</svg>
