@@ -1,6 +1,8 @@
 import "dotenv/config";
 import cors from "cors";
 import express from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   createStory,
   deleteStory,
@@ -115,6 +117,21 @@ app.delete("/api/admin/stories/:id", requireAuth, (req, res) => {
   }
   res.status(204).end();
 });
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const distDir = path.join(__dirname, "..", "dist");
+
+if (process.env.NODE_ENV === "production") {
+  app.use(express.static(distDir));
+  app.get(/^(?!\/api\/).*/, (_req, res, next) => {
+    const indexFile = path.join(distDir, "index.html");
+    res.sendFile(indexFile, (error) => {
+      if (error) {
+        next(error);
+      }
+    });
+  });
+}
 
 app.listen(port, () => {
   console.log(`[api] http://localhost:${port}`);

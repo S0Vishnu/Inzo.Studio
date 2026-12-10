@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+server/data.sqlite
+server/data.sqlite-*
+*.log
+.vscode
+.idea
+.DS_Store
+coverage
