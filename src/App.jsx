@@ -44,7 +44,7 @@ const projects = [
       "We built Phytonutics’ first Shopify store, creating a digital storefront for their health supplements and giving the brand a strong starting point to showcase its products, reach customers and grow its online business.",
     tags: ["Store Development", "Asset Design & Creation", "Support & Maintenance"],
     challenge: {
-      title: "The challenge",
+      title: "The Challenge",
       intro:
         "Phytonutics is a health supplement manufacturer taking its first step into online business. With a range of health and nutrition products to offer, the brand needed a digital storefront that could introduce its products to customers and establish its online presence.",
       points: [
@@ -54,6 +54,17 @@ const projects = [
         "Create a smooth shopping experience from product selection to checkout",
         "Establish a professional online presence that supports future business growth",
       ],
+      outcome: [
+        "A fully functional Shopify store establishing Phytonutics’ first online business presence",
+        "A professional storefront showcasing their health supplement range",
+        "Clear product pages with essential information to help customers make informed choices",
+        "A smooth shopping experience from product discovery to checkout",
+        "A scalable e-commerce foundation ready to support the brand’s future growth",
+      ],
+      quote: {
+        text: "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.”",
+        by: "— Founder, IBR Perfume",
+      },
     },
   },
   {
@@ -629,15 +640,54 @@ function CaseStudy({ project, onClose }) {
         </div>
         {project.challenge ? (
           <div className="case-study">
-            <h3>{project.challenge.title}</h3>
-            <div className="case-copy">
-              <p>{project.challenge.intro}</p>
-              <ul>
-                {project.challenge.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+            <div>
+              <h3>{project.challenge.title}</h3>
+              <div className="case-copy">
+                <p>{project.challenge.intro}</p>
+                <ul>
+                  {project.challenge.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
+            <div className="case-photos">
+              <div className="case-photo">
+                <img src="/assets/case-photo.svg" alt="" width="150" height="150" />
+              </div>
+              <div className="case-photo">
+                <img src="/assets/case-photo.svg" alt="" width="150" height="150" />
+              </div>
+            </div>
+            {project.challenge.outcome ? (
+              <div>
+                <h3>The Outcome</h3>
+                <div className="case-copy">
+                  <ul>
+                    {project.challenge.outcome.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : null}
+            {project.challenge.quote ? (
+              <figure className="case-quote">
+                <img className="case-quote-mark" src="/assets/quote-mark.svg" alt="" width="152" height="127" />
+                <div className="story">
+                  <div className="story-mark">
+                    <img src="/assets/story-mark.png" alt="" width="28" height="28" />
+                  </div>
+                  <div>
+                    <Stars />
+                    <blockquote>
+                      <p>{project.challenge.quote.text}</p>
+                    </blockquote>
+                    <p className="story-by">{project.challenge.quote.by}</p>
+                  </div>
+                </div>
+              </figure>
+            ) : null}
           </div>
         ) : null}
       </div>
