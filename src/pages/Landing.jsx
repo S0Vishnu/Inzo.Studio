@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import CustomDropdown from "../components/CustomDropdown.jsx";
 import { fetchStories, submitContact } from "../api.js";
 
@@ -178,9 +178,13 @@ function CheckList({ items }) {
   );
 }
 
-function Header({ menuOpen, onToggle, onNavigate }) {
+function Header({ menuOpen, onToggle, onNavigate, navHidden, navScrolled }) {
   return (
-    <header className="site-header">
+    <header
+      className={`site-header${navScrolled ? " is-scrolled" : ""}${
+        navHidden && !menuOpen ? " is-hidden" : ""
+      }`}
+    >
       <nav className={`nav${menuOpen ? " is-open" : ""}`} aria-label="Primary">
         <a className="nav-mark" href="#top" onClick={onNavigate}>
           <img src="/assets/logo.png" alt="" width="36" height="36" />
@@ -723,6 +727,49 @@ export default function Landing() {
   const [project, setProject] = useState(null);
   const [stories, setStories] = useState([]);
   const [storiesLoading, setStoriesLoading] = useState(true);
+  const [navHidden, setNavHidden] = useState(false);
+  const [navScrolled, setNavScrolled] = useState(false);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const scrollThreshold = 10;
+    const hideAfter = 72;
+    let frame = 0;
+
+    function onScroll() {
+      if (frame) return;
+
+      frame = window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const delta = y - lastScrollY.current;
+
+        setNavScrolled(y > 12);
+
+        if (menuOpen || y < hideAfter) {
+          setNavHidden(false);
+        } else if (delta > scrollThreshold) {
+          setNavHidden(true);
+        } else if (delta < -scrollThreshold) {
+          setNavHidden(false);
+        }
+
+        lastScrollY.current = y;
+        frame = 0;
+      });
+    }
+
+    lastScrollY.current = window.scrollY;
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+      }
+    };
+  }, [menuOpen]);
+
 
   useEffect(() => {
     let alive = true;
@@ -746,6 +793,8 @@ export default function Landing() {
       <div className="shell">
         <Header
           menuOpen={menuOpen}
+          navHidden={navHidden}
+          navScrolled={navScrolled}
           onToggle={() => setMenuOpen((open) => !open)}
           onNavigate={() => setMenuOpen(false)}
         />
