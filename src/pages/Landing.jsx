@@ -1,13 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import CustomDropdown from "../components/CustomDropdown.jsx";
 import { fetchStories, submitContact } from "../api.js";
-
-const nav = [
-  { href: "#services", label: "SERVICES" },
-  { href: "#work", label: "WORK" },
-  { href: "#pricing", label: "PRICING" },
-  { href: "#contact", label: "CONTACT" },
-];
+import PolicyNav from "../components/PolicyNav.jsx";
+import { primaryNavItems } from "../siteNav.js";
 
 const services = [
   {
@@ -186,13 +181,25 @@ function Header({ menuOpen, onToggle, onNavigate, navHidden, navScrolled }) {
       }`}
     >
       <nav className={`nav${menuOpen ? " is-open" : ""}`} aria-label="Primary">
+        <a className="nav-brand" href="#top" onClick={onNavigate}>
+          <img src="/assets/logo.png" alt="" width="67" height="67" />
+          <span className="nav-wordmark">
+            <span className="nav-wordmark-bold">INZO.</span>
+            <span className="nav-wordmark-soft">Studio</span>
+          </span>
+        </a>
         <a className="nav-mark" href="#top" onClick={onNavigate}>
           <img src="/assets/logo.png" alt="" width="36" height="36" />
           <span>INZO.</span>
         </a>
         <div className="nav-links" id="site-menu">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} onClick={onNavigate}>
+          {primaryNavItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={item.cta ? "nav-cta" : undefined}
+              onClick={onNavigate}
+            >
               {item.label}
             </a>
           ))}
@@ -214,17 +221,8 @@ function Header({ menuOpen, onToggle, onNavigate, navHidden, navScrolled }) {
 function Hero() {
   return (
     <section className="card hero" aria-labelledby="hero-title">
-      <div className="hero-brand">
-        <img className="logo" src="/assets/logo.png" alt="INZO. Studio" width="120" height="120" />
-        <div>
-          <p className="wordmark">
-            <span className="wordmark-name">INZO.</span>
-            <span className="wordmark-studio">Studio</span>
-          </p>
-          <p className="tagline">Shopify design & development studio</p>
-        </div>
-      </div>
       <div className="hero-copy">
+        <p className="hero-eyebrow">Shopify design & development studio</p>
         <h1 id="hero-title">
           <span>Shopify stores</span>
           <span className="accent">built for Growth</span>
@@ -304,7 +302,7 @@ function Works({ onOpen }) {
         </p>
       </header>
       <div className="work-grid">
-        {projects.map((project) => (
+        {projects.slice(0, 3).map((project) => (
           <button
             type="button"
             className="work-card"
@@ -335,7 +333,7 @@ function Works({ onOpen }) {
 
 function Process() {
   return (
-    <section className="card process" aria-labelledby="process-title">
+    <section className="card process" id="process" aria-labelledby="process-title">
       <header className="section-head">
         <h2 id="process-title">How we work?</h2>
         <p>Three steps, start to launch.</p>
@@ -429,33 +427,57 @@ function Pricing() {
 }
 
 function Stories({ stories, loading }) {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    setActive(0);
+  }, [stories]);
+
+  const story = stories[active];
+
   return (
-    <section className="card" aria-labelledby="stories-title">
+    <section className="card" id="stories" aria-labelledby="stories-title">
       <header className="section-head">
         <h2 id="stories-title">Client Stories</h2>
         <p>Verified Shopify Owners</p>
       </header>
-      <div className="story-list">
-        {loading ? <p className="form-note">Loading stories…</p> : null}
-        {!loading && stories.length === 0 ? (
-          <p className="form-note">No client stories yet.</p>
-        ) : null}
-        {stories.map((story, index) => (
-          <article className="story" key={story.id}>
-            <div className="story-mark">
-              <img src="/assets/story-mark.png" alt="" width="28" height="28" />
+      {loading ? <p className="form-note story-carousel-note">Loading stories…</p> : null}
+      {!loading && stories.length === 0 ? (
+        <p className="form-note story-carousel-note">No client stories yet.</p>
+      ) : null}
+      {!loading && story ? (
+        <div className="story-carousel">
+          <article className="story-feature" aria-live="polite">
+            <img className="story-quote-mark" src="/assets/quote-mark.svg" alt="" width="152" height="127" />
+            <div className="story">
+              <div className="story-mark">
+                <img src="/assets/story-mark.png" alt="" width="28" height="28" />
+              </div>
+              <div>
+                <Stars />
+                <blockquote>
+                  <p>{story.quote}</p>
+                </blockquote>
+                <p className="story-by">{story.authorLine}</p>
+              </div>
             </div>
-            <div>
-              <Stars />
-              <blockquote>
-                <p>{story.quote}</p>
-              </blockquote>
-              <p className="story-by">{story.authorLine}</p>
-            </div>
-            {index === 0 ? <span className="story-rule" /> : null}
           </article>
-        ))}
-      </div>
+          {stories.length > 1 ? (
+            <div className="story-dots" role="tablist" aria-label="Client stories">
+              {stories.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={index === active}
+                  className={index === active ? "is-active" : ""}
+                  onClick={() => setActive(index)}
+                />
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -581,32 +603,7 @@ function Footer() {
           © 2026 <span>inzo</span>.studio
         </p>
       </footer>
-      <nav className="policy" aria-label="Policies">
-        <a
-          href="#top"
-          onClick={(event) => {
-            event.preventDefault();
-          }}
-        >
-          Terms of Use
-        </a>
-        <a
-          href="#top"
-          onClick={(event) => {
-            event.preventDefault();
-          }}
-        >
-          Sitemap
-        </a>
-        <a
-          href="#top"
-          onClick={(event) => {
-            event.preventDefault();
-          }}
-        >
-          Privacy Policy
-        </a>
-      </nav>
+      <PolicyNav />
     </>
   );
 }
