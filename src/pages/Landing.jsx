@@ -1,86 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import CustomDropdown from "../components/CustomDropdown.jsx";
-import { fetchStories, submitContact } from "../api.js";
+import { fetchServices, fetchStories, fetchWorks, submitContact } from "../api.js";
 import PolicyNav from "../components/PolicyNav.jsx";
 import { primaryNavItems } from "../siteNav.js";
-
-const services = [
-  {
-    n: "01",
-    title: "Shopify Store Development",
-    body: "End-to-end storefront development, from structure and strategy to launch",
-  },
-  {
-    n: "02",
-    title: "Custom Theme Development",
-    body: "Custom Shopify themes designed and developed to match your brand, and unique business needs",
-  },
-  {
-    n: "03",
-    title: "Support & Maintenance",
-    body: "Ongoing support and maintenance to keep your store running smoothly",
-  },
-  {
-    n: "04",
-    title: "Integrations",
-    body: "Seamless integrations to connect your store with essential tools and services",
-  },
-  {
-    n: "05",
-    title: "Asset Design & Creation",
-    body: "Branded visuals and custom creatives that make your Shopify store look professional and consistent.",
-  },
-];
-
-const projects = [
-  {
-    id: "phytonutics",
-    name: "Phytonutics",
-    category: "HEALTH CARE & WELLNESS",
-    summary:
-      "We built Phytonutics’ first Shopify store, creating a digital storefront for their health supplements and giving the brand a strong starting point to showcase its products, reach customers and grow its online business.",
-    tags: ["Store Development", "Asset Design & Creation", "Support & Maintenance"],
-    challenge: {
-      title: "The Challenge",
-      intro:
-        "Phytonutics is a health supplement manufacturer taking its first step into online business. With a range of health and nutrition products to offer, the brand needed a digital storefront that could introduce its products to customers and establish its online presence.",
-      points: [
-        "Build the brand’s first e-commerce store from the ground up",
-        "Present health supplements with clear product information and details",
-        "Organise the product range for easy browsing and discovery",
-        "Create a smooth shopping experience from product selection to checkout",
-        "Establish a professional online presence that supports future business growth",
-      ],
-      outcome: [
-        "A fully functional Shopify store establishing Phytonutics’ first online business presence",
-        "A professional storefront showcasing their health supplement range",
-        "Clear product pages with essential information to help customers make informed choices",
-        "A smooth shopping experience from product discovery to checkout",
-        "A scalable e-commerce foundation ready to support the brand’s future growth",
-      ],
-      quote: {
-        text: "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.”",
-        by: "— Founder, IBR Perfume",
-      },
-    },
-  },
-  {
-    id: "ibr",
-    name: "IBR Pefume",
-    category: "PERSONAL CARE / COSMETICS",
-    summary:
-      "A Shopify storefront for IBR Perfume, built to present the range with a clear path from discovery to checkout.",
-    tags: ["Store Development", "Custom Theme Development"],
-  },
-  {
-    id: "comforer",
-    name: "The Comforer Leggings",
-    category: "FASHION & APPAREL",
-    summary:
-      "A Shopify storefront for The Comforer Leggings, shaped around the collection and ready to sell.",
-    tags: ["Store Development", "Asset Design & Creation"],
-  },
-];
 
 const steps = [
   {
@@ -123,15 +45,6 @@ const maintainRight = [
   "Technical support",
   "Ongoing store improvements",
   "App & integration support",
-];
-
-const lookingFor = [
-  "Shopify Store Development",
-  "Custom Theme Development",
-  "Support & Maintenance",
-  "Integrations",
-  "Asset Design & Creation",
-  "Not sure yet",
 ];
 
 const gridStops = ["3%", "20%", "36%", "53%", "69%", "85%", "100%"];
@@ -269,7 +182,7 @@ function Brands() {
   );
 }
 
-function Services() {
+function Services({ services }) {
   return (
     <section className="card" id="services" aria-labelledby="services-title">
       <header className="section-head">
@@ -278,7 +191,7 @@ function Services() {
       </header>
       <div className="service-list">
         {services.map((item) => (
-          <article className="service" key={item.n}>
+          <article className="service" key={item.id}>
             <span className="service-n">{item.n}</span>
             <div>
               <h3>{item.title}</h3>
@@ -291,7 +204,11 @@ function Services() {
   );
 }
 
-function Works({ onOpen }) {
+function workThumbSrc(project) {
+  return project.thumbnailUrl || "/assets/work-placeholder.svg";
+}
+
+function Works({ projects, onOpen }) {
   return (
     <section className="card" id="work" aria-labelledby="work-title">
       <header className="section-head">
@@ -310,7 +227,7 @@ function Works({ onOpen }) {
             onClick={() => onOpen(project)}
           >
             <span className="work-media">
-              <img src="/assets/work-placeholder.svg" alt="" width="64" height="64" />
+              <img src={workThumbSrc(project)} alt="" width="64" height="64" />
             </span>
             <span className="work-meta">
               <span className="work-name">{project.name}</span>
@@ -482,7 +399,7 @@ function Stories({ stories, loading }) {
   );
 }
 
-function Contact() {
+function Contact({ serviceOptions }) {
   const [sent, setSent] = useState(false);
   const [interest, setInterest] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -545,7 +462,7 @@ function Contact() {
               name="interest"
               value={interest}
               onChange={setInterest}
-              options={lookingFor}
+              options={serviceOptions}
               placeholder="Select a service"
               required
             />
@@ -636,7 +553,7 @@ function CaseStudy({ project, onClose }) {
           <img src="/assets/close.svg" alt="" width="64" height="64" />
         </button>
         <div className="case-hero">
-          <img src="/assets/popup-placeholder.svg" alt="" width="150" height="150" />
+          <img src={project.thumbnailUrl || "/assets/popup-placeholder.svg"} alt="" width="150" height="150" />
         </div>
         <div className="case-body">
           <p className="case-kicker">{project.category}</p>
@@ -722,6 +639,9 @@ function CaseStudy({ project, onClose }) {
 export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [project, setProject] = useState(null);
+  const [services, setServices] = useState([]);
+  const [projects, setProjects] = useState([]);
+  const [serviceOptions, setServiceOptions] = useState([]);
   const [stories, setStories] = useState([]);
   const [storiesLoading, setStoriesLoading] = useState(true);
   const [navHidden, setNavHidden] = useState(false);
@@ -770,12 +690,20 @@ export default function Landing() {
 
   useEffect(() => {
     let alive = true;
-    fetchStories()
-      .then((items) => {
-        if (alive) setStories(items);
+    Promise.all([fetchServices(), fetchWorks(), fetchStories()])
+      .then(([svc, work, storyItems]) => {
+        if (!alive) return;
+        setServices(svc);
+        setProjects(work);
+        setServiceOptions([...svc.map((s) => s.title), "Not sure yet"]);
+        setStories(storyItems);
       })
       .catch(() => {
-        if (alive) setStories([]);
+        if (!alive) return;
+        setServices([]);
+        setProjects([]);
+        setServiceOptions(["Not sure yet"]);
+        setStories([]);
       })
       .finally(() => {
         if (alive) setStoriesLoading(false);
@@ -797,12 +725,12 @@ export default function Landing() {
         />
         <Hero />
         <Brands />
-        <Services />
-        <Works onOpen={setProject} />
+        <Services services={services} />
+        <Works projects={projects} onOpen={setProject} />
         <Process />
         <Pricing />
         <Stories stories={stories} loading={storiesLoading} />
-        <Contact />
+        <Contact serviceOptions={serviceOptions} />
         <Closing />
         <Footer />
       </div>

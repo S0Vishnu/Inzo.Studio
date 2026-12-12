@@ -25,6 +25,16 @@ export async function fetchStories() {
   return data.stories;
 }
 
+export async function fetchServices() {
+  const data = await parseJson(await fetch("/api/services"));
+  return data.services;
+}
+
+export async function fetchWorks() {
+  const data = await parseJson(await fetch("/api/works"));
+  return data.projects;
+}
+
 export async function submitContact(payload) {
   return parseJson(
     await fetch("/api/contact", {
@@ -85,4 +95,85 @@ export function adminUpdateStory(id, body) {
 
 export function adminDeleteStory(id) {
   return adminFetch(`/api/admin/stories/${id}`, { method: "DELETE" });
+}
+
+export function adminCreateService(body) {
+  return adminFetch("/api/admin/services", { method: "POST", body: JSON.stringify(body) });
+}
+
+export function adminUpdateService(id, body) {
+  return adminFetch(`/api/admin/services/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(body),
+  });
+}
+
+export function adminDeleteService(id) {
+  return adminFetch(`/api/admin/services/${id}`, { method: "DELETE" });
+}
+
+export function adminCreateWork(body) {
+  return adminFetch("/api/admin/works", { method: "POST", body: JSON.stringify(body) });
+}
+
+export function adminUpdateWork(id, body) {
+  return adminFetch(`/api/admin/works/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(body),
+  });
+}
+
+export function adminDeleteWork(id) {
+  return adminFetch(`/api/admin/works/${id}`, { method: "DELETE" });
+}
+
+export async function adminFetchServices() {
+  const data = await adminFetch("/api/admin/services");
+  return data.services;
+}
+
+export async function adminFetchWorks() {
+  const data = await adminFetch("/api/admin/works");
+  return data.projects;
+}
+
+export async function adminFetchStories() {
+  const data = await adminFetch("/api/admin/stories");
+  return data.stories;
+}
+
+export function adminArchiveService(id, archived) {
+  return adminFetch(`/api/admin/services/${id}/archive`, {
+    method: "PATCH",
+    body: JSON.stringify({ archived }),
+  });
+}
+
+export function adminArchiveWork(id, archived) {
+  return adminFetch(`/api/admin/works/${id}/archive`, {
+    method: "PATCH",
+    body: JSON.stringify({ archived }),
+  });
+}
+
+export function adminArchiveStory(id, archived) {
+  return adminFetch(`/api/admin/stories/${id}/archive`, {
+    method: "PATCH",
+    body: JSON.stringify({ archived }),
+  });
+}
+
+export async function adminUploadWorkThumbnail(file) {
+  const token = getAdminToken();
+  if (!token) throw new Error("Not signed in");
+
+  const body = new FormData();
+  body.append("thumbnail", file);
+
+  const response = await fetch("/api/admin/works/thumbnail", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body,
+  });
+  return parseJson(response);
 }

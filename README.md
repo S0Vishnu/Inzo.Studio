@@ -1,16 +1,29 @@
-# React + Vite
+# Inzo.Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Marketing site and API for Inzo.Studio — React (Vite), Express, SQLite.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Vite on port 5173 + API on 3001 (proxied `/api`) |
+| `npm run build` | Production frontend build → `dist/` |
+| `npm start` | API; with `NODE_ENV=production`, also serves `dist/` |
+| `npm test` | Lint + build |
 
-## React Compiler
+## Configuration
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Copy `.env.example` to `.env`. See [docs/admin-portal.md](./docs/admin-portal.md) for admin credentials, JWT, and deployment notes.
 
-## Expanding the Oxlint configuration
+## Admin portal
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Manage homepage **client stories** at `/admin/login` after configuring `JWT_SECRET` and initial `ADMIN_*` credentials.
+
+**Full guide:** [docs/admin-portal.md](./docs/admin-portal.md) — setup, auth flow, API, Docker, and how to extend the portal (contacts UI, more users, security).
+
+## Docker
+
+```bash
+docker compose run --rm test    # lint + build
+docker compose up -d app        # production app on PORT (default 3001)
+```

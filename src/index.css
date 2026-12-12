@@ -1787,6 +1787,8 @@ img {
   border-radius: 20px;
   padding: 24px;
   box-shadow: var(--shadow);
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .admin-form {
@@ -1811,6 +1813,12 @@ img {
   border: 1px solid var(--line);
   background: var(--field);
   color: var(--text);
+}
+
+.admin-form textarea {
+  resize: vertical;
+  min-height: 88px;
+  max-width: 100%;
 }
 
 .admin-form-inline {
@@ -2041,3 +2049,212 @@ img {
     white-space: normal;
   }
 }
+
+.admin-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-tab {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.admin-tab.is-active {
+  border-color: rgba(35, 163, 255, 0.65);
+  color: var(--white);
+  background: rgba(35, 163, 255, 0.12);
+}
+
+.admin-add-btn {
+  padding: 12px 22px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.admin-item-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-item-card {
+  position: relative;
+  padding: 22px 22px 20px;
+  padding-right: 132px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.admin-item-card.is-archived {
+  opacity: 0.58;
+}
+
+.admin-item-card-actions {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 6px;
+}
+
+.admin-icon-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.admin-icon-btn:hover:not(:disabled) {
+  border-color: rgba(35, 163, 255, 0.55);
+  color: var(--white);
+}
+
+.admin-icon-btn-danger:hover:not(:disabled) {
+  border-color: rgba(255, 107, 107, 0.65);
+  color: #ffc9c9;
+}
+
+.admin-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin-item-kicker {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-item-title {
+  margin: 0 0 8px;
+  color: var(--white);
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.admin-badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(3, 8, 18, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.admin-modal {
+  width: min(540px, 100%);
+  max-height: min(90vh, 820px);
+  overflow: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0e1628;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.admin-modal-confirm {
+  width: min(420px, 100%);
+}
+
+.admin-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-modal-head h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.admin-modal-body {
+  padding: 20px;
+}
+
+.admin-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+  .btn {
+    flex: 1;
+    text-wrap: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-item-card {
+    padding-right: 22px;
+    padding-top: 56px;
+  }
+}
+
+.admin-thumbnail-preview,
+.admin-work-thumb {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  max-height: 120px;
+  margin: 8px 0 10px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.work-media img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.case-hero img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
