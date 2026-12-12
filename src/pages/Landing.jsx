@@ -87,12 +87,12 @@ function CheckList({ items }) {
   );
 }
 
-function Header({ menuOpen, onToggle, onNavigate, navHidden, navScrolled }) {
+function Header({ menuOpen, onToggle, onNavigate, navHidden, navScrolled, navSuppressed }) {
+  const hideNav = navSuppressed || (navHidden && !menuOpen);
+
   return (
     <header
-      className={`site-header${navScrolled ? " is-scrolled" : ""}${
-        navHidden && !menuOpen ? " is-hidden" : ""
-      }`}
+      className={`site-header${navScrolled ? " is-scrolled" : ""}${hideNav ? " is-hidden" : ""}`}
     >
       <nav className={`nav${menuOpen ? " is-open" : ""}`} aria-label="Primary">
         <a className="nav-brand" href="#top" onClick={onNavigate}>
@@ -778,13 +778,20 @@ export default function Landing() {
           menuOpen={menuOpen}
           navHidden={navHidden}
           navScrolled={navScrolled}
+          navSuppressed={Boolean(project)}
           onToggle={() => setMenuOpen((open) => !open)}
           onNavigate={() => setMenuOpen(false)}
         />
         <Hero />
         <Brands />
         <Services services={services} />
-        <Works projects={projects} onOpen={setProject} />
+        <Works
+          projects={projects}
+          onOpen={(item) => {
+            setMenuOpen(false);
+            setProject(item);
+          }}
+        />
         <Process />
         <Pricing />
         <Stories stories={stories} loading={storiesLoading} />

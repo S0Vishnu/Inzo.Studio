@@ -215,7 +215,7 @@ img {
   pointer-events: none;
 }
 
-.nav > * {
+.nav>* {
   position: relative;
   z-index: 1;
 }
@@ -913,6 +913,7 @@ img {
     opacity: 0;
     transform: translate3d(0, 12px, 0) scale(0.9);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -925,6 +926,7 @@ img {
     transform: translate3d(22px, 8px, 0) scale(0.985);
     filter: blur(7px);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -938,6 +940,7 @@ img {
     transform: translate3d(-22px, 8px, 0) scale(0.985);
     filter: blur(7px);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -1243,11 +1246,19 @@ img {
   border: 0;
   background: transparent;
   line-height: 0;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  opacity: 0.8;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: scale(0.9);
 }
 
 .close-btn img {
   width: 64px;
   height: 64px;
+  pointer-events: none;
 }
 
 .case-hero {
@@ -1398,7 +1409,7 @@ img {
   padding-left: 22px;
 }
 
-.case-copy li + li {
+.case-copy li+li {
   margin-top: 0;
 }
 
@@ -1806,6 +1817,7 @@ img {
     opacity: 0;
     transform: translate3d(0, 16px, 0) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -2083,6 +2095,7 @@ img {
 }
 
 @supports not (backdrop-filter: blur(1px)) {
+
   .nav::before,
   .custom-dropdown-menu,
   .nav-links {
@@ -2421,6 +2434,7 @@ img {
   justify-content: flex-end;
   gap: 12px;
   margin-top: 8px;
+
   .btn {
     flex: 1;
     text-wrap: nowrap;
@@ -2459,4 +2473,3 @@ img {
   object-fit: cover;
   border-radius: 16px;
 }
-
