@@ -1,19 +1,20 @@
 import { Link } from "react-router-dom";
 import ArrowUpRightIcon from "../components/ArrowUpRightIcon.jsx";
+import Reveal from "../components/Reveal.jsx";
 import SitePage from "../components/SitePage.jsx";
 import { sitemapPage } from "../content/legalContent.js";
 
 export default function SitemapPage() {
   return (
     <SitePage title="Sitemap">
-      <section className="card legal-hero">
+      <Reveal as="section" className="card legal-hero">
         <h1>{sitemapPage.title}</h1>
         <p className="legal-path-label">{sitemapPage.pathLabel}</p>
         <p className="legal-intro">{sitemapPage.intro}</p>
-      </section>
-      <section className="card legal-body sitemap-body">
-        {sitemapPage.groups.map((group) => (
-          <div className="sitemap-group" key={group.title}>
+      </Reveal>
+      <Reveal as="section" className="card legal-body sitemap-body">
+        {sitemapPage.groups.map((group, groupIndex) => (
+          <Reveal className="sitemap-group" key={group.title} delay={groupIndex * 80}>
             <h2 className="sitemap-group-title">
               {group.title}
               <span className="sitemap-slash" aria-hidden="true">
@@ -33,9 +34,9 @@ export default function SitemapPage() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         ))}
-      </section>
+      </Reveal>
     </SitePage>
   );
 }

@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Landing from "./pages/Landing.jsx";
 import AdminLogin from "./pages/AdminLogin.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
@@ -7,7 +8,15 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage.jsx";
 import SitemapPage from "./pages/SitemapPage.jsx";
 import ScrollToHash from "./components/ScrollToHash.jsx";
 
+const SITE_TITLE = "INZO.Studio";
+
 export default function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    document.title = SITE_TITLE;
+  }, [pathname]);
+
   return (
     <>
       <ScrollToHash />

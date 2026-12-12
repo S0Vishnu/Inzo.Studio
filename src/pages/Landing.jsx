@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import CustomDropdown from "../components/CustomDropdown.jsx";
 import { fetchServices, fetchStories, fetchWorks, submitContact } from "../api.js";
 import PolicyNav from "../components/PolicyNav.jsx";
+import Reveal from "../components/Reveal.jsx";
 import { primaryNavItems } from "../siteNav.js";
 
 const steps = [
@@ -134,7 +135,7 @@ function Header({ menuOpen, onToggle, onNavigate, navHidden, navScrolled }) {
 function Hero() {
   return (
     <section className="card hero" aria-labelledby="hero-title">
-      <div className="hero-copy">
+      <Reveal className="hero-copy" immediate>
         <p className="hero-eyebrow">Shopify design & development studio</p>
         <h1 id="hero-title">
           <span>Shopify stores</span>
@@ -144,22 +145,22 @@ function Hero() {
           We design, develop, and optimize Shopify stores that help ambitious brands launch
           faster and grow with confidence.
         </p>
-      </div>
-      <div className="hero-actions">
+      </Reveal>
+      <Reveal className="hero-actions" immediate delay={120}>
         <a className="btn btn-primary" href="#contact">
           Start a Project <Arrow />
         </a>
         <a className="btn btn-ghost" href="#work">
           View Our Work
         </a>
-      </div>
+      </Reveal>
     </section>
   );
 }
 
 function Brands() {
   return (
-    <section className="card brands" aria-label="Brands we've worked with">
+    <Reveal as="section" className="card brands" aria-label="Brands we've worked with">
       <p className="eyebrow">BRANDS WE’VE BRAND FOR</p>
       <div className="brand-row">
         <img
@@ -178,29 +179,29 @@ function Brands() {
           height="35"
         />
       </div>
-    </section>
+    </Reveal>
   );
 }
 
 function Services({ services }) {
   return (
-    <section className="card" id="services" aria-labelledby="services-title">
+    <Reveal as="section" className="card" id="services" aria-labelledby="services-title">
       <header className="section-head">
         <h2 id="services-title">What we do</h2>
         <p>We are Shopify specialists. We do</p>
       </header>
       <div className="service-list">
-        {services.map((item) => (
-          <article className="service" key={item.id}>
+        {services.map((item, index) => (
+          <Reveal as="article" className="service" key={item.id} delay={index * 70}>
             <span className="service-n">{item.n}</span>
             <div>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
             </div>
-          </article>
+          </Reveal>
         ))}
       </div>
-    </section>
+    </Reveal>
   );
 }
 
@@ -210,7 +211,7 @@ function workThumbSrc(project) {
 
 function Works({ projects, onOpen }) {
   return (
-    <section className="card" id="work" aria-labelledby="work-title">
+    <Reveal as="section" className="card" id="work" aria-labelledby="work-title">
       <header className="section-head">
         <h2 id="work-title">Recent Works</h2>
         <p>
@@ -219,11 +220,13 @@ function Works({ projects, onOpen }) {
         </p>
       </header>
       <div className="work-grid">
-        {projects.slice(0, 3).map((project) => (
-          <button
+        {projects.slice(0, 3).map((project, index) => (
+          <Reveal
+            as="button"
             type="button"
             className="work-card"
             key={project.id}
+            delay={index * 80}
             onClick={() => onOpen(project)}
           >
             <span className="work-media">
@@ -233,24 +236,24 @@ function Works({ projects, onOpen }) {
               <span className="work-name">{project.name}</span>
               <span className="work-cat">{project.category}</span>
             </span>
-          </button>
+          </Reveal>
         ))}
-        <a className="work-card work-build" href="#contact">
+        <Reveal as="a" className="work-card work-build" href="#contact" delay={260}>
           <span className="work-build-copy">
             It’s time to build
             <br />
             your store
           </span>
           <img src="/assets/build-arrow.svg" alt="" width="64" height="64" />
-        </a>
+        </Reveal>
       </div>
-    </section>
+    </Reveal>
   );
 }
 
 function Process() {
   return (
-    <section className="card process" id="process" aria-labelledby="process-title">
+    <Reveal as="section" className="card process" id="process" aria-labelledby="process-title">
       <header className="section-head">
         <h2 id="process-title">How we work?</h2>
         <p>Three steps, start to launch.</p>
@@ -262,25 +265,25 @@ function Process() {
           ))}
         </div>
         {steps.map((step, index) => (
-          <article className={`step step-${index + 1}`} key={step.title}>
+          <Reveal as="article" className={`step step-${index + 1}`} key={step.title} delay={index * 90}>
             <h3>{step.title}</h3>
             <p>{step.body}</p>
-          </article>
+          </Reveal>
         ))}
       </div>
-    </section>
+    </Reveal>
   );
 }
 
 function Pricing() {
   return (
-    <section className="card" id="pricing" aria-labelledby="pricing-title">
+    <Reveal as="section" className="card" id="pricing" aria-labelledby="pricing-title">
       <header className="section-head">
         <h2 id="pricing-title">Pricing</h2>
         <p>See What Your Website Could Cost</p>
       </header>
       <div className="plans">
-        <article className="plan plan-starter">
+        <Reveal as="article" className="plan plan-starter">
           <div className="plan-name">
             <h3>STARTER</h3>
             <p>Template Setup & Customization</p>
@@ -297,8 +300,8 @@ function Pricing() {
           <a className="btn btn-line" href="#contact">
             Get Started
           </a>
-        </article>
-        <div className="plan-wrap">
+        </Reveal>
+        <Reveal className="plan-wrap" delay={100}>
           <div className="popular">POPULAR</div>
           <article className="plan plan-scale">
             <div className="plan-name">
@@ -320,7 +323,7 @@ function Pricing() {
               Get Started
             </a>
           </article>
-        </div>
+        </Reveal>
       </div>
       <article className="plan plan-maintain">
         <h3>Shopify Yearly Maintenance</h3>
@@ -339,21 +342,59 @@ function Pricing() {
           Get Started
         </a>
       </article>
-    </section>
+    </Reveal>
   );
 }
 
+const STORY_AUTO_MS = 6000;
+
 function Stories({ stories, loading }) {
   const [active, setActive] = useState(0);
+  const [slideDir, setSlideDir] = useState("next");
+  const pausedRef = useRef(false);
+  const lastActiveRef = useRef(0);
+
+  function goToStory(index) {
+    if (index === active || !stories.length) return;
+    const len = stories.length;
+    const nextIndex = ((index % len) + len) % len;
+    const prev = lastActiveRef.current;
+    const forward = (nextIndex - prev + len) % len;
+    const backward = (prev - nextIndex + len) % len;
+    setSlideDir(forward <= backward ? "next" : "prev");
+    lastActiveRef.current = nextIndex;
+    setActive(nextIndex);
+  }
 
   useEffect(() => {
+    lastActiveRef.current = 0;
     setActive(0);
+    setSlideDir("next");
   }, [stories]);
+
+  useEffect(() => {
+    if (loading || stories.length <= 1) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const id = window.setInterval(() => {
+      if (pausedRef.current || document.hidden) return;
+      setSlideDir("next");
+      setActive((index) => {
+        const next = (index + 1) % stories.length;
+        lastActiveRef.current = next;
+        return next;
+      });
+    }, STORY_AUTO_MS);
+
+    return () => window.clearInterval(id);
+  }, [loading, stories]);
 
   const story = stories[active];
 
   return (
-    <section className="card" id="stories" aria-labelledby="stories-title">
+    <Reveal as="section" className="card" id="stories" aria-labelledby="stories-title">
       <header className="section-head">
         <h2 id="stories-title">Client Stories</h2>
         <p>Verified Shopify Owners</p>
@@ -363,19 +404,36 @@ function Stories({ stories, loading }) {
         <p className="form-note story-carousel-note">No client stories yet.</p>
       ) : null}
       {!loading && story ? (
-        <div className="story-carousel">
+        <Reveal
+          className="story-carousel"
+          onMouseEnter={() => {
+            pausedRef.current = true;
+          }}
+          onMouseLeave={() => {
+            pausedRef.current = false;
+          }}
+        >
           <article className="story-feature" aria-live="polite">
-            <img className="story-quote-mark" src="/assets/quote-mark.svg" alt="" width="152" height="127" />
-            <div className="story">
-              <div className="story-mark">
-                <img src="/assets/story-mark.png" alt="" width="28" height="28" />
-              </div>
-              <div>
-                <Stars />
-                <blockquote>
-                  <p>{story.quote}</p>
-                </blockquote>
-                <p className="story-by">{story.authorLine}</p>
+            <img
+              className="story-quote-mark"
+              key={`quote-${story.id}`}
+              src="/assets/quote-mark.svg"
+              alt=""
+              width="152"
+              height="127"
+            />
+            <div className={`story-panel story-panel--${slideDir}`} key={story.id}>
+              <div className="story">
+                <div className="story-mark">
+                  <img src="/assets/story-mark.png" alt="" width="28" height="28" />
+                </div>
+                <div>
+                  <Stars />
+                  <blockquote>
+                    <p>{story.quote}</p>
+                  </blockquote>
+                  <p className="story-by">{story.authorLine}</p>
+                </div>
               </div>
             </div>
           </article>
@@ -388,14 +446,14 @@ function Stories({ stories, loading }) {
                   role="tab"
                   aria-selected={index === active}
                   className={index === active ? "is-active" : ""}
-                  onClick={() => setActive(index)}
+                  onClick={() => goToStory(index)}
                 />
               ))}
             </div>
           ) : null}
-        </div>
+        </Reveal>
       ) : null}
-    </section>
+    </Reveal>
   );
 }
 
@@ -434,7 +492,7 @@ function Contact({ serviceOptions }) {
   }
 
   return (
-    <section className="card" id="contact" aria-labelledby="contact-title">
+    <Reveal as="section" className="card" id="contact" aria-labelledby="contact-title">
       <header className="contact-head">
         <div className="icon-tile">
           <img src="/assets/phone.svg" alt="" width="28" height="28" />
@@ -490,13 +548,13 @@ function Contact({ serviceOptions }) {
           </p>
         ) : null}
       </form>
-    </section>
+    </Reveal>
   );
 }
 
 function Closing() {
   return (
-    <section className="cta-band" aria-labelledby="cta-title">
+    <Reveal as="section" className="cta-band" aria-labelledby="cta-title">
       <div className="card cta">
         <h2 id="cta-title">Let's Build Your Shopify Store</h2>
         <p>
@@ -507,7 +565,7 @@ function Closing() {
           Start a Conversation <Arrow />
         </a>
       </div>
-    </section>
+    </Reveal>
   );
 }
 
@@ -543,7 +601,7 @@ function CaseStudy({ project, onClose }) {
   return (
     <div className="modal" onClick={onClose}>
       <div
-        className="modal-card"
+        className="modal-card modal-card-in"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

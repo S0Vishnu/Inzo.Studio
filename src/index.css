@@ -896,7 +896,57 @@ img {
   overflow: hidden;
 }
 
+.story-panel {
+  will-change: opacity, transform, filter;
+}
+
+.story-panel--next {
+  animation: storyEnterNext 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.story-panel--prev {
+  animation: storyEnterPrev 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes storyQuoteIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes storyEnterNext {
+  from {
+    opacity: 0;
+    transform: translate3d(22px, 8px, 0) scale(0.985);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes storyEnterPrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-22px, 8px, 0) scale(0.985);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
 .story-quote-mark {
+  animation: storyQuoteIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
   position: absolute;
   top: -12px;
   right: 49px;
@@ -919,6 +969,11 @@ img {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.25);
   cursor: pointer;
+  transition:
+    width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.35s ease,
+    transform 0.25s ease,
+    opacity 0.25s ease;
 }
 
 .story-dots button.is-active {
@@ -1639,9 +1694,156 @@ img {
   }
 }
 
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero .reveal.is-visible {
+  transition-duration: 0.9s;
+}
+
+/* Motion interactions */
+.btn {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.22s ease,
+    color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.service {
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service:hover {
+  border-color: rgba(35, 163, 255, 0.35);
+  transform: translateX(4px);
+}
+
+.work-card {
+  transition:
+    border-color 0.28s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+}
+
+.work-card:active {
+  transform: translateY(-2px) scale(0.995);
+}
+
+.brand {
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+.brand-row:hover .brand {
+  opacity: 0.55;
+}
+
+.brand-row .brand:hover {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.plan {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.plan:hover {
+  border-color: rgba(35, 163, 255, 0.35);
+  transform: translateY(-3px);
+}
+
+.story-dots button {
+  transition:
+    width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.35s ease,
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.story-dots button:hover {
+  transform: scale(1.15);
+}
+
+.modal-card-in {
+  animation: modalEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.policy a,
+.sitemap-link {
+  transition: color 0.2s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.sitemap-link:hover {
+  transform: translateX(3px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn:hover,
+  .work-card:hover,
+  .service:hover,
+  .plan:hover {
+    transform: none;
+  }
+
+  .modal-card-in,
+  .story-panel,
+  .story-quote-mark {
+    animation: none;
   }
 }
 
